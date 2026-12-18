@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E&S Business Advertisers - Powered by Sorna</title>
+<title>E&S Business Advertisers</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f2f2f2}
@@ -15,118 +15,153 @@ header h1 span{color:#fff;font-size:12px;display:block;font-weight:normal}
 .container{max-width:1000px;margin:auto;padding:20px}
 .notice{background:#fff3cd;border:1px solid #ffcc00;padding:15px;border-radius:10px;margin-bottom:20px;text-align:center;line-height:1.6}
 .admin-banner{background:#0a1a3a;color:#fff;padding:12px;border-radius:10px;margin-bottom:15px;text-align:center;display:none}
-.search{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.search input,.search select{padding:12px;border-radius:8px;border:1px solid #ccc;flex:1;min-width:180px}
-.cat-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.cat-btn{background:#fff;border:2px solid #0a1a3a;color:#0a1a3a;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:bold;font-size:13px}
-.cat-btn.active{background:#0a1a3a;color:#ffcc00}
 .form-box{background:#fff;padding:20px;border-radius:12px;margin-bottom:25px;display:none;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .form-box input,.form-box select,.form-box textarea{width:100%;padding:12px;margin-bottom:12px;border-radius:8px;border:1px solid #ccc}
 .btn{background:#0a1a3a;color:#fff;padding:13px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;width:100%}
 .btn-yellow{background:#ffcc00;color:#111}
 .ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.media-wrap{position:relative;background:#000;width:100%;height:240px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media-wrap{position:relative;background:#000;width:100%;height:260px;overflow:hidden}
 .media-wrap img,.media-wrap video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
-.media-controls{position:absolute;bottom:8px;right:8px;display:flex;gap:6px;z-index:2}
-.media-controls button{background:rgba(0,0,0,.7);color:#fff;border:none;padding:7px 10px;border-radius:20px;cursor:pointer;font-size:12px}
+.media-controls{position:absolute;bottom:8px;right:8px;display:flex;gap:6px;z-index:5}
+.media-controls button{background:rgba(0,0,0,.75);color:#fff;border:none;padding:7px 10px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:bold}
 .body{padding:15px}
 .price{color:#e67e00;font-weight:bold;font-size:18px;margin:5px 0}
 .cat{background:#eee;padding:4px 10px;border-radius:20px;font-size:12px;display:inline-block}
 .badge-admin{background:#0a1a3a;color:#ffcc00;padding:4px 10px;border-radius:20px;font-size:12px;display:inline-block;margin-left:5px}
-.badge-pending{background:#ff9900;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;display:inline-block;margin-left:5px}
 .whatsapp{background:#25D366;color:#fff;text-decoration:none;display:block;text-align:center;padding:11px;border-radius:8px;font-weight:bold;margin-top:10px}
 .download-btn{background:#0a1a3a;color:#fff;border:none;width:100%;padding:10px;border-radius:8px;cursor:pointer;margin-top:8px;font-weight:bold}
 .delete{background:#ff4444;color:#fff;border:none;width:100%;padding:8px;border-radius:8px;cursor:pointer;margin-top:8px}
-.approve{background:#25D366;color:#fff;border:none;width:100%;padding:8px;border-radius:8px;cursor:pointer;margin-top:8px;font-weight:bold}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99;align-items:center;justify-content:center;padding:20px}
 .modal-box{background:#fff;width:100%;max-width:430px;padding:25px;border-radius:15px;text-align:center;max-height:90vh;overflow-y:auto}
 .pay-option{background:#f7f7f7;border:2px solid #ffcc00;padding:15px;border-radius:10px;margin:12px 0;text-align:left;line-height:1.6}
 footer{text-align:center;padding:20px;color:#777;line-height:1.8}
+footer b{color:#0a1a3a}
 .float-wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:50}
-.sync{font-size:12px;color:green;text-align:center;margin-bottom:10px}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>E&S Business Advertisers <span>Post Ads - Only UGX 1,200 - MoMo 7344718</span></h1></div>
-  <div><button class="btn-admin" id="adminBtn" onclick="adminLogin()">🔐 Admin</button><button class="btn-top" onclick="toggleForm()">+ Post Ad</button></div>
+<div><h1>E&S Business Advertisers <span>Post Ads - Only UGX 1,500 / Year - MoMo 0730059110</span></h1></div>
+<div><button class="btn-admin" id="adminBtn" onclick="adminLogin()">🔐 Admin</button> <button class="btn-top" onclick="toggleForm()">+ Post Ad</button></div>
 </header>
 <div class="container">
-  <div class="admin-banner" id="adminBanner">✅ ADMIN LOGGED IN - You Post FREE <button onclick="adminLogout()" style="background:#ffcc00;border:none;padding:5px 10px;border-radius:5px;font-weight:bold;cursor:pointer">Logout</button></div>
-  <div class="sync" id="syncStatus">🔄 Connecting to Google...</div>
-  <div class="notice"><b>📢 How it works:</b> Choose Category → Upload Ad → Pay <b>UGX 1,200</b> to MoMo Code <b>7344718</b> → Admin Verifies Payment → Your Ad Shows To EVERYONE.<br><b>Admin only posts FREE. Everyone else must pay - 100% Real Payment.</b><br><b>All Ads Stored Securely on Google Server.</b></div>
-  <div class="form-box" id="formBox">
-    <h2 id="formTitle">Post New Ad</h2><br>
-    <input type="text" id="title" placeholder="Ad Title">
-    <select id="category"><option>Phones</option><option>Clothes / Fashion</option><option>Food</option><option>Cars</option><option>Houses / Rent</option><option>Jobs</option><option>Services</option><option>Other</option></select>
-    <input type="number" id="price" placeholder="Price in UGX">
-    <input type="text" id="phone" placeholder="Your Phone / WhatsApp">
-    <input type="text" id="location" placeholder="Location">
-    <label><b>Upload Photo or Video:</b></label>
-    <input type="file" id="mediaFile" accept="image/*,video/*">
-    <input type="text" id="mediaLink" placeholder="Or paste link https://...">
-    <textarea id="desc" placeholder="Describe your product..."></textarea>
-    <button class="btn btn-yellow" id="publishBtn" onclick="handlePublishClick()">Continue to Pay UGX 1,200 →</button>
-  </div>
-  <h3 style="margin-bottom:8px">👀 What are you looking for? Choose a Category:</h3>
-  <div class="cat-bar" id="catBar"></div>
-  <div class="search">
-    <input type="text" id="searchInput" placeholder="🔍 Search in this category..." oninput="renderAds()">
-  </div>
-  <h2><span id="catTitle">All Ads</span> - Visible To Everyone (<span id="count">0</span>)</h2><br>
-  <div class="ads" id="adsList"></div>
-  <p id="emptyMsg" style="text-align:center;padding:40px;color:#888;display:none">No ads in this category yet. Be the first to post!</p>
+<div class="admin-banner" id="adminBanner">✅ ADMIN LOGGED IN - You Post FREE <button onclick="adminLogout()" style="background:#ffcc00;border:none;padding:5px 10px;border-radius:5px;font-weight:bold;cursor:pointer">Logout</button></div>
+<div class="notice"><b>📢 How it works:</b> Upload Ad → Pay <b>UGX 1,500</b> to MoMo <b>0730059110</b> → Send Transaction ID via WhatsApp / SMS → Admin approves → Your Ad Shows To EVERYONE.<br><b>Admin only posts FREE. Everyone else must pay. No screenshot needed.</b></div>
+
+<div class="form-box" id="formBox">
+<h2 id="formTitle">Post New Ad</h2><br>
+<input id="title" placeholder="Ad Title">
+<select id="category"><option>Phones</option><option>Clothes / Fashion</option><option>Food</option><option>Cars</option><option>Houses / Rent</option><option>Jobs</option><option>Services</option><option>Other</option></select>
+<input type="number" id="price" placeholder="Price in UGX">
+<input id="phone" placeholder="Your Phone / WhatsApp">
+<input id="location" placeholder="Location e.g. Gulu">
+<label><b>Upload Photo or Video:</b></label>
+<input type="file" id="mediaFile" accept="image/*,video/*">
+<input id="mediaLink" placeholder="Or paste photo/video link https://...">
+<textarea id="desc" placeholder="Describe your product..."></textarea>
+<button class="btn btn-yellow" id="publishBtn" onclick="handlePublishClick()">Continue to Pay UGX 1,500 →</button>
 </div>
+
+<h2>Latest Ads (<span id="count">0</span>)</h2><br>
+<div class="ads" id="adsList"></div>
+<p id="emptyMsg" style="text-align:center;padding:40px;color:#888;display:none">No ads yet. Be the first to post!</p>
+</div>
+
+<!-- PAY MODAL - REAL WHATSAPP + SMS BUTTONS -->
 <div class="modal" id="payModal"><div class="modal-box">
-  <h2>Pay UGX 1,200 - 100% Real Payment</h2>
-  <div class="pay-option"><b>MTN MoMo Pay - To Code 7344718</b><br>Code: <b style="font-size:26px">7344718</b><br>Amount: <b>UGX 1,200</b><br><br>1. Dial <b>*165*3#</b><br>2. Enter Code <b>7344718</b><br>3. Amount <b>1200</b><br>4. Enter PIN on YOUR phone<br>5. You will get REAL Transaction ID by SMS<br><br><b>⚠️ Fake Transaction IDs are rejected.</b> Admin verifies payment in MTN SMS before approving.</div>
-  <input type="text" id="payerPhone" placeholder="Your MoMo number that paid" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;margin:5px 0">
-  <input type="text" id="transId" placeholder="Real MoMo Transaction ID from SMS (e.g. 1234567890)" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;margin-bottom:10px">
-  <button class="btn" style="background:#25D366" onclick="confirmPayment()">I Paid 1,200 - Submit for Verification ✅</button>
-  <button class="btn" style="background:#eee;color:#111;margin-top:10px" onclick="closePayment()">Cancel</button>
+<h2>Pay UGX 1,500 to Publish</h2>
+<div class="pay-option">
+<b>MTN MoMo - To 0730059110</b><br>
+Amount: <b>UGX 1,500</b><br><br>
+1. Open MTN MoMo<br>2. Send <b>1500</b> to <b>0730059110</b><br>3. Copy Transaction ID from MTN SMS<br>4. Fill below and tap WhatsApp or SMS
+</div>
+<input id="payerPhone" placeholder="MoMo number that paid" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;margin:5px 0">
+<input id="transId" placeholder="Transaction ID from SMS" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;margin-bottom:10px">
+<button class="btn" style="background:#25D366" onclick="sendVia('wa')">✅ I PAID - SEND APPROVAL VIA WHATSAPP</button>
+<button class="btn" style="background:#1a73e8;margin-top:10px" onclick="sendVia('sms')">📩 I PAID - SEND APPROVAL VIA SMS</button>
+<button class="btn" style="background:#eee;color:#111;margin-top:10px" onclick="closePayment()">Cancel</button>
+<p style="font-size:12px;color:#555;margin-top:10px">No screenshot needed. Admin will check Transaction ID in his own MoMo.</p>
 </div></div>
+
 <div class="modal" id="adminModal"><div class="modal-box"><h2>Admin Login - Owner Only</h2><br><input type="password" id="adminPin" placeholder="Admin PIN" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc"><br><br><button class="btn" onclick="checkAdmin()">Login as Admin</button><button class="btn" style="background:#eee;color:#111;margin-top:8px" onclick="closeAdmin()">Cancel</button></div></div>
 <a class="float-wa" href="https://wa.me/256730059110?text=Hi%20E%26S" target="_blank">💬</a>
-<footer>© 2026 E&S Business Advertisers | Owner: +256730059110 | Pay Code: 7344718<br><b>Powered by Sorna</b> | All Ads Stored on Google Server | Powered by Google Firebase</footer>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<footer>© 2026 E&S | Owner: +256730059110 | MoMo: 0730059110 | 1,500 UGX / Year<br><b>Powered By Sorna</b></footer>
+
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyBrQDTBmzNzTP54vDGnWI079zrwJgt7Dok",
-  authDomain: "es-advertisers.firebaseapp.com",
-  databaseURL: "https://es-advertisers-default-rtdb.firebaseio.com",
-  projectId: "es-advertisers",
-  storageBucket: "es-advertisers.firebasestorage.app",
-  messagingSenderId: "188326554406",
-  appId: "1:188326554406:web:29684470488b1c4226afe7"
-};
-let db = null;
-try{ firebase.initializeApp(firebaseConfig); db = firebase.database(); document.getElementById('syncStatus').innerText='✅ CONNECTED TO GOOGLE - All Ads Stored on Google Server'; }catch(e){ document.getElementById('syncStatus').innerText='⚠️ NOT CONNECTED TO GOOGLE YET'; }
 const ADMIN_PIN = "7789";
-const CATEGORIES = ["All","Phones","Clothes / Fashion","Food","Cars","Houses / Rent","Jobs","Services","Other"];
-let selectedCat = "All";
 let isAdmin = localStorage.getItem('esAdmin') === 'yes';
-let ads = []; let adKeys = [];
-function buildCatBar(){ let bar=document.getElementById('catBar'); bar.innerHTML=''; CATEGORIES.forEach(c=>{ let count = c==="All" ? ads.length : ads.filter(a=>a.category===c && (a.paymentStatus==="verified" || a.isAdminAd)).length; let b=document.createElement('button'); b.className='cat-btn'+(selectedCat===c?' active':''); b.innerText=c+' ('+count+')'; b.onclick=()=>{selectedCat=c; document.getElementById('catTitle').innerText=c==="All"?'All Ads':c+' Ads'; buildCatBar(); renderAds();}; bar.appendChild(b); }); }
-function updateAdminUI(){ document.getElementById('adminBanner').style.display = isAdmin ? 'block' : 'none'; document.getElementById('adminBtn').innerText = isAdmin ? '✅ Admin: ON' : '🔐 Admin'; document.getElementById('publishBtn').innerText = isAdmin ? 'Publish FREE as Admin ✅' : 'Continue to Pay UGX 1,200 →'; document.getElementById('formTitle').innerText = isAdmin ? 'Post New Ad - ADMIN FREE (Owner Only)' : 'Post New Ad - UGX 1,200'; }
+let ads = JSON.parse(localStorage.getItem('esAds')||'[]');
+function updateAdminUI(){
+document.getElementById('adminBanner').style.display = isAdmin ? 'block' : 'none';
+document.getElementById('adminBtn').innerText = isAdmin ? '✅ Admin: ON' : '🔐 Admin';
+document.getElementById('publishBtn').innerText = isAdmin ? 'Publish FREE as Admin ✅' : 'Continue to Pay UGX 1,500 →';
+document.getElementById('formTitle').innerText = isAdmin ? 'Post New Ad - ADMIN FREE' : 'Post New Ad - UGX 1,500';
+}
 function adminLogin(){ if(isAdmin){alert('Already logged in as Admin');return;} document.getElementById('adminModal').style.display='flex'; }
 function closeAdmin(){ document.getElementById('adminModal').style.display='none'; }
-function checkAdmin(){ if(document.getElementById('adminPin').value===ADMIN_PIN){ isAdmin=true; localStorage.setItem('esAdmin','yes'); closeAdmin(); updateAdminUI(); renderAds(); alert('Welcome Boss! You can now post FREE + Approve Payments'); } else alert('Wrong PIN - Only owner can post FREE'); }
+function checkAdmin(){ if(document.getElementById('adminPin').value===ADMIN_PIN){ isAdmin=true; localStorage.setItem('esAdmin','yes'); closeAdmin(); updateAdminUI(); renderAds(); alert('Welcome Boss! You can now post FREE'); } else alert('Wrong PIN - Only owner can post FREE'); }
 function adminLogout(){ isAdmin=false; localStorage.removeItem('esAdmin'); updateAdminUI(); renderAds(); }
 function toggleForm(){ let f=document.getElementById('formBox'); f.style.display=f.style.display==='block'?'none':'block'; }
-function openPayment(){ document.getElementById('payModal').style.display='flex'; }
 function closePayment(){ document.getElementById('payModal').style.display='none'; }
-function handlePublishClick(){ if(!document.getElementById('title').value || !document.getElementById('price').value || !document.getElementById('phone').value || !document.getElementById('desc').value){alert('Fill Title, Price, Phone, Description');return;} if(isAdmin){ publishAd("ADMIN-FREE","OWNER","ADMIN-FREE","verified"); } else { openPayment(); } }
-function confirmPayment(){ let payer=document.getElementById('payerPhone').value.trim(); let trans=document.getElementById('transId').value.trim(); if(!payer || payer.length < 9){alert('Enter real MoMo number that paid to 7344718');return;} if(!trans || trans.length < 6){alert('Enter REAL Transaction ID from MTN SMS. Fake IDs will be rejected.');return;} if(!/^[0-9]+$/.test(trans)){alert('Transaction ID must be numbers only from MTN SMS');return;} publishAd(payer, trans, "MoMo-7344718","pending"); }
-function publishAd(payer, trans, method, status){ let fileInput=document.getElementById('mediaFile'); let link=document.getElementById('mediaLink').value.trim(); let finish=(mediaUrl,type)=>{ let newAd={title:document.getElementById('title').value,category:document.getElementById('category').value,price:Number(document.getElementById('price').value),phone:document.getElementById('phone').value,location:document.getElementById('location').value||'Kampala',media:mediaUrl||'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500',type:type,desc:document.getElementById('desc').value,payer:payer,transId:trans,payMethod:method,payCode:isAdmin?"ADMIN-FREE":"7344718",isAdminAd:isAdmin,paymentStatus:status,createdAt:Date.now()}; if(db){ db.ref('ads').push(newAd); } else { ads.unshift(newAd); renderAds(); } closePayment(); document.getElementById('formBox').style.display='none'; ['title','price','phone','location','mediaLink','desc','payerPhone','transId'].forEach(id=>{let el=document.getElementById(id); if(el) el.value='';}); alert(isAdmin?'Admin Ad Published FREE ✅ - Everyone can see it':'Payment Submitted! Your Ad is PENDING verification. Admin will verify your real MoMo Transaction ID in MTN SMS and approve it. You will see it live soon.'); }; if(fileInput.files && fileInput.files[0]){ let file=fileInput.files[0]; let r=new FileReader(); r.onload=e=>finish(e.target.result, file.type.startsWith('video')?'video':'image'); r.readAsDataURL(file); } else { let isV=link.endsWith('.mp4')||link.includes('video'); finish(link,isV?'video':'image'); } }
-function approveAd(key){ if(!isAdmin){alert('Only Admin can approve');return;} if(db && key){ db.ref('ads/'+key).update({paymentStatus:'verified'}); alert('Payment Verified ✅ Ad is now LIVE for everyone'); } }
-function deleteAd(key, idx){ if(!isAdmin){alert('Only Admin can delete');return;} if(confirm('Delete this ad?')){ if(db && key){ db.ref('ads/'+key).remove(); } else { ads.splice(idx,1); renderAds(); } } }
-function toggleFull(id){ let el=document.getElementById(id); if(document.fullscreenElement){document.exitFullscreen();} else {el.requestFullscreen();} }
-function downloadAd(media,title){ let a=document.createElement('a'); a.href=media; a.download=title.replace(/\s/g,'_'); a.target='_blank'; document.body.appendChild(a); a.click(); a.remove(); }
-function renderAds(){ buildCatBar(); let search=document.getElementById('searchInput').value.toLowerCase(); let list=document.getElementById('adsList'); list.innerHTML=''; let visible = ads.filter(a=>{ if(!isAdmin && a.paymentStatus==="pending" && !a.isAdminAd) return false; if(selectedCat!=="All" && a.category!==selectedCat) return false; if(search && !(a.title.toLowerCase().includes(search)||a.desc.toLowerCase().includes(search))) return false; return true; }); let pendingList = isAdmin ? ads.filter(a=>a.paymentStatus==="pending" && !a.isAdminAd && (selectedCat==="All"||a.category===selectedCat)) : []; document.getElementById('count').innerText=visible.length; document.getElementById('emptyMsg').style.display=(visible.length===0 && pendingList.length===0)?'block':'none'; let toShow = isAdmin ? [...pendingList, ...visible.filter(v=>!pendingList.includes(v))] : visible; toShow.forEach(ad=>{ let idx=ads.indexOf(ad); let key=adKeys[idx]||''; let cleanPhone=(ad.phone||'').replace(/\s/g,'').replace(/^0/,'256'); let mediaId='media-'+idx; let mediaHtml=ad.type==='video'?`<video id="${mediaId}" src="${ad.media}" controls playsinline></video>`:`<img id="${mediaId}" src="${ad.media}">`; let payLabel=ad.isAdminAd?'👑 ADMIN Ad - FREE (Owner)':(ad.paymentStatus==="pending"?'⏳ PENDING - Waiting for Admin to Verify Real Payment':'✅ Paid UGX 1,200 to Code 7344718 - VERIFIED'); list.innerHTML+=`<div class="card"><div class="media-wrap">${mediaHtml}<div class="media-controls"><button onclick="toggleFull('${mediaId}')">⛶ Fullscreen</button><button onclick="downloadAd('${ad.media}','${ad.title}')">⬇ Download</button></div></div><div class="body"><span class="cat">${ad.category}</span>${ad.isAdminAd?'<span class="badge-admin">ADMIN</span>':''}${ad.paymentStatus==="pending"?'<span class="badge-pending">PENDING</span>':''}<h3>${ad.title}</h3><div class="price">UGX ${Number(ad.price).toLocaleString()}</div><p>📍 ${ad.location}</p><p>${ad.desc}</p><p style="font-size:12px;color:green">${payLabel}</p>${ad.paymentStatus==="pending"?`<p style="font-size:12px;color:#888">MoMo: ${ad.payer} | Trans ID: ${ad.transId}</p>`:''}<a class="whatsapp" href="https://wa.me/${cleanPhone}?text=Hi, I saw your ad: ${encodeURIComponent(ad.title)}" target="_blank">Chat Seller</a><button class="download-btn" onclick="downloadAd('${ad.media}','${ad.title}')">⬇ Download This Ad</button>${isAdmin && ad.paymentStatus==="pending"?`<button class="approve" onclick="approveAd('${key}')">✅ Verify Payment & Approve</button>`:''}${isAdmin?`<button class="delete" onclick="deleteAd('${key}',${idx})">Delete (Admin)</button>`:''}</div></div>`; }); }
-if(db){ db.ref('ads').on('value',(snap)=>{ let data=snap.val()||{}; adKeys=Object.keys(data).reverse(); ads=adKeys.map(k=>data[k]); renderAds(); }); } else { ads=[]; renderAds(); }
-updateAdminUI(); buildCatBar();
+function handlePublishClick(){
+if(!document.getElementById('title').value || !document.getElementById('price').value || !document.getElementById('phone').value || !document.getElementById('desc').value){alert('Fill Title, Price, Phone, Description');return;}
+if(isAdmin){ publishAd("ADMIN-FREE","ADMIN-FREE"); } else { document.getElementById('payModal').style.display='flex'; }
+}
+function sendVia(type){
+let payer=document.getElementById('payerPhone').value.trim();
+let trans=document.getElementById('transId').value.trim();
+if(!payer){alert('Enter MoMo number that paid');return;}
+if(!trans){alert('Enter Transaction ID');return;}
+let title=document.getElementById('title').value;
+let category=document.getElementById('category').value;
+let price=document.getElementById('price').value;
+let phone=document.getElementById('phone').value;
+let location=document.getElementById('location').value||'Kampala';
+let desc=document.getElementById('desc').value;
+let link=document.getElementById('mediaLink').value;
+let msg = "NEW AD - ES ADVERTISERS\nTitle: "+title+"\nCategory: "+category+"\nPrice: "+price+" UGX\nPhone: "+phone+"\nLocation: "+location+"\nAd: "+desc+"\nPhoto/Video Link: "+link+"\nAmount: 1500 UGX\nMoMo Number Used: "+payer+"\nTransaction ID: "+trans+"\nPlease check and approve.";
+if(type==='wa'){ window.open("https://wa.me/256730059110?text="+encodeURIComponent(msg), "_blank"); }
+else { window.location.href="sms:+256730059110?body="+encodeURIComponent(msg); }
+closePayment();
+alert('Sent! Admin will check Transaction ID '+trans+' in his MoMo. If real, your Ad will go live.');
+}
+function publishAd(payer,trans){
+let fileInput=document.getElementById('mediaFile');
+let link=document.getElementById('mediaLink').value.trim();
+let finish=(mediaUrl,type)=>{
+let newAd={title:document.getElementById('title').value,category:document.getElementById('category').value,price:Number(document.getElementById('price').value),phone:document.getElementById('phone').value,location:document.getElementById('location').value||'Kampala',media:mediaUrl||'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500',type:type,desc:document.getElementById('desc').value,isAdminAd:isAdmin};
+ads.unshift(newAd); localStorage.setItem('esAds',JSON.stringify(ads)); renderAds();
+document.getElementById('formBox').style.display='none'; alert('Admin Ad Published FREE ✅');
+};
+if(fileInput.files && fileInput.files[0]){ let f=fileInput.files[0]; let r=new FileReader(); r.onload=e=>finish(e.target.result, f.type.startsWith('video')?'video':'image'); r.readAsDataURL(f); }
+else { let isV=link.endsWith('.mp4')||link.includes('video'); finish(link,isV?'video':'image'); }
+}
+function toggleFull(id){
+let el=document.getElementById(id);
+if(document.fullscreenElement){ document.exitFullscreen(); }
+else { if(el.requestFullscreen){ el.requestFullscreen(); } else if(el.webkitRequestFullscreen){ el.webkitRequestFullscreen(); } }
+}
+function downloadAd(media,title){
+let a=document.createElement('a');
+a.href=media;
+a.download=(title||'ad').replace(/\s/g,'_');
+a.target='_blank';
+document.body.appendChild(a); a.click(); a.remove();
+}
+function renderAds(){
+let list=document.getElementById('adsList'); list.innerHTML='';
+document.getElementById('count').innerText=ads.length;
+document.getElementById('emptyMsg').style.display=ads.length===0?'block':'none';
+ads.forEach((ad,idx)=>{
+let cleanPhone=(ad.phone||'').replace(/\s/g,'').replace(/^0/,'256');
+let mediaId='media-'+idx;
+let mediaHtml=ad.type==='video'?`<video id="${mediaId}" src="${ad.media}" controls playsinline></video>`:`<img id="${mediaId}" src="${ad.media}">`;
+list.innerHTML+=`<div class="card"><div class="media-wrap">${mediaHtml}<div class="media-controls"><button onclick="toggleFull('${mediaId}')">⛶ Fullscreen</button><button onclick="downloadAd('${ad.media}','${ad.title}')">⬇ Download</button></div></div><div class="body"><span class="cat">${ad.category}</span>${ad.isAdminAd?'<span class="badge-admin">ADMIN</span>':''}<h3>${ad.title}</h3><div class="price">UGX ${Number(ad.price).toLocaleString()}</div><p>📍 ${ad.location}</p><p>${ad.desc}</p><a class="whatsapp" href="https://wa.me/${cleanPhone}?text=Hi, I saw your ad: ${encodeURIComponent(ad.title)}" target="_blank">Chat Seller</a><button class="download-btn" onclick="downloadAd('${ad.media}','${ad.title}')">⬇ Download This Ad</button>${isAdmin?`<button class="delete" onclick="deleteAd(${idx})">Delete (Admin)</button>`:''}</div></div>`;
+});
+}
+function deleteAd(idx){ if(!isAdmin){alert('Only Admin can delete');return;} if(confirm('Delete this ad?')){ ads.splice(idx,1); localStorage.setItem('esAds',JSON.stringify(ads)); renderAds(); } }
+updateAdminUI(); renderAds();
 </script>
 </body>
 </html>
