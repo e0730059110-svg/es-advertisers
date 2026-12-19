@@ -7,48 +7,61 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f2f2f2}
-header{background:#0a1a3a;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
+header{background:#0a1a3a;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:10px}
 header h1{font-size:19px;color:#ffcc00}
 header h1 span{color:#fff;font-size:12px;display:block;font-weight:normal}
-.btn-top{background:#ffcc00;border:none;padding:10px 15px;border-radius:8px;font-weight:bold;cursor:pointer}
-.btn-admin{background:#fff;color:#0a1a3a;border:none;padding:10px 12px;border-radius:8px;font-weight:bold;cursor:pointer}
+.btn-top{background:#ffcc00;border:none;padding:12px 16px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:15px}
+.btn-admin{background:#fff;color:#0a1a3a;border:none;padding:12px 14px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:15px}
 .container{max-width:1000px;margin:auto;padding:20px}
 .notice{background:#fff3cd;border:1px solid #ffcc00;padding:15px;border-radius:10px;margin-bottom:20px;text-align:center;line-height:1.6}
 .admin-banner{background:#0a1a3a;color:#fff;padding:12px;border-radius:10px;margin-bottom:15px;text-align:center;display:none}
 .form-box{background:#fff;padding:20px;border-radius:12px;margin-bottom:25px;display:none;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .form-box input,.form-box select,.form-box textarea{width:100%;padding:12px;margin-bottom:12px;border-radius:8px;border:1px solid #ccc}
-.btn{background:#0a1a3a;color:#fff;padding:13px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;width:100%}
+.btn{background:#0a1a3a;color:#fff;padding:14px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;width:100%;font-size:15px}
 .btn-yellow{background:#ffcc00;color:#111}
+.filter-box{background:#fff;padding:15px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.filter-box h3{margin-bottom:10px;font-size:15px}
+.filter-btns{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{background:#eee;border:2px solid #eee;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:bold;font-size:13px}
+.filter-btn.active{background:#0a1a3a;color:#ffcc00;border-color:#0a1a3a}
 .ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .media-wrap{position:relative;background:#000;width:100%;height:260px;overflow:hidden}
 .media-wrap img,.media-wrap video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
 .media-controls{position:absolute;bottom:8px;right:8px;display:flex;gap:6px;z-index:5}
-.media-controls button{background:rgba(0,0,0,.75);color:#fff;border:none;padding:7px 10px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:bold}
+.media-controls button{background:#ffcc00;color:#000;border:none;padding:8px 11px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:bold}
 .body{padding:15px}
 .price{color:#e67e00;font-weight:bold;font-size:18px;margin:5px 0}
 .cat{background:#eee;padding:4px 10px;border-radius:20px;font-size:12px;display:inline-block}
-.badge-admin{background:#0a1a3a;color:#ffcc00;padding:4px 10px;border-radius:20px;font-size:12px;display:inline-block;margin-left:5px}
+.phone-box{background:#eef6ff;border:1px solid #1a73e8;padding:10px;border-radius:8px;margin:10px 0;font-weight:bold;text-align:center}
+.phone-box a{color:#1a73e8;text-decoration:none;font-size:16px}
 .whatsapp{background:#25D366;color:#fff;text-decoration:none;display:block;text-align:center;padding:11px;border-radius:8px;font-weight:bold;margin-top:10px}
 .download-btn{background:#0a1a3a;color:#fff;border:none;width:100%;padding:10px;border-radius:8px;cursor:pointer;margin-top:8px;font-weight:bold}
 .delete{background:#ff4444;color:#fff;border:none;width:100%;padding:8px;border-radius:8px;cursor:pointer;margin-top:8px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99;align-items:center;justify-content:center;padding:20px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
 .modal-box{background:#fff;width:100%;max-width:430px;padding:25px;border-radius:15px;text-align:center;max-height:90vh;overflow-y:auto}
 .pay-option{background:#f7f7f7;border:2px solid #ffcc00;padding:15px;border-radius:10px;margin:12px 0;text-align:left;line-height:1.6}
 footer{text-align:center;padding:20px;color:#777;line-height:1.8}
 footer b{color:#0a1a3a}
 .float-wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:50}
+.viewer{position:fixed;inset:0;background:#000;z-index:1000;display:none;flex-direction:column}
+.viewer.open{display:flex}
+.viewer-top{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#000}
+.viewer-top span{color:#fff;font-weight:bold}
+.viewer-top button{background:#ffcc00;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+.viewer-content{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px}
+.viewer-content img,.viewer-content video{max-width:100%;max-height:100%;object-fit:contain}
 </style>
 </head>
 <body>
 <header>
-<div><h1>E&S Business Advertisers <span>Post Ads - Only UGX 1,500 / Year - MoMo 0730059110</span></h1></div>
-<div><button class="btn-admin" id="adminBtn" onclick="adminLogin()">🔐 Admin</button> <button class="btn-top" onclick="toggleForm()">+ Post Ad</button></div>
+<div><h1>E&S Business Advertisers <span>Post Ads - Only UGX 3,000 / Year - MoMo 0730059110</span></h1></div>
+<div><button type="button" class="btn-admin" id="adminBtn" onclick="adminLogin()">🔐 Admin</button> <button type="button" class="btn-top" onclick="toggleForm()">+ Post Ad</button></div>
 </header>
 <div class="container">
-<div class="admin-banner" id="adminBanner">✅ ADMIN LOGGED IN - You Post FREE <button onclick="adminLogout()" style="background:#ffcc00;border:none;padding:5px 10px;border-radius:5px;font-weight:bold;cursor:pointer">Logout</button></div>
-<div class="notice"><b>📢 How it works:</b> Upload Ad → Pay <b>UGX 1,500</b> to MoMo <b>0730059110</b> → Send Transaction ID via WhatsApp / SMS → Admin approves → Your Ad Shows To EVERYONE.<br><b>Admin only posts FREE. Everyone else must pay. No screenshot needed.</b></div>
-
+<div class="admin-banner" id="adminBanner">✅ ADMIN LOGGED IN - You Post FREE <button type="button" onclick="adminLogout()" style="background:#ffcc00;border:none;padding:5px 10px;border-radius:5px;font-weight:bold;cursor:pointer">Logout</button></div>
+<div class="notice"><b>📢 How it works:</b> Upload Ad → Pay <b>UGX 3,000</b> to MoMo <b>0730059110</b> → Send Transaction ID via WhatsApp / SMS → Admin approves → Your Ad Shows To EVERYONE.<br><b>Admin only posts FREE. Everyone else must pay. No screenshot needed.</b></div>
 <div class="form-box" id="formBox">
 <h2 id="formTitle">Post New Ad</h2><br>
 <input id="title" placeholder="Ad Title">
@@ -60,108 +73,202 @@ footer b{color:#0a1a3a}
 <input type="file" id="mediaFile" accept="image/*,video/*">
 <input id="mediaLink" placeholder="Or paste photo/video link https://...">
 <textarea id="desc" placeholder="Describe your product..."></textarea>
-<button class="btn btn-yellow" id="publishBtn" onclick="handlePublishClick()">Continue to Pay UGX 1,500 →</button>
+<button type="button" class="btn btn-yellow" onclick="handlePublishClick()">Continue to Pay UGX 3,000 →</button>
 </div>
-
+<div class="filter-box">
+<h3>🔍 Find Ads By Category:</h3>
+<div class="filter-btns" id="filterBtns">
+<button type="button" class="filter-btn active" onclick="setFilter('All',this)">All Ads</button>
+<button type="button" class="filter-btn" onclick="setFilter('Phones',this)">📱 Phones</button>
+<button type="button" class="filter-btn" onclick="setFilter('Clothes / Fashion',this)">👗 Clothes / Fashion</button>
+<button type="button" class="filter-btn" onclick="setFilter('Food',this)">🍔 Food</button>
+<button type="button" class="filter-btn" onclick="setFilter('Cars',this)">🚗 Cars</button>
+<button type="button" class="filter-btn" onclick="setFilter('Houses / Rent',this)">🏠 Houses / Rent</button>
+<button type="button" class="filter-btn" onclick="setFilter('Jobs',this)">💼 Jobs</button>
+<button type="button" class="filter-btn" onclick="setFilter('Services',this)">🛠 Services</button>
+<button type="button" class="filter-btn" onclick="setFilter('Other',this)">📦 Other</button>
+</div>
+<p id="filterText" style="margin-top:10px;color:#555;font-size:13px">Showing: All Ads</p>
+</div>
 <h2>Latest Ads (<span id="count">0</span>)</h2><br>
 <div class="ads" id="adsList"></div>
-<p id="emptyMsg" style="text-align:center;padding:40px;color:#888;display:none">No ads yet. Be the first to post!</p>
+<p id="emptyMsg" style="text-align:center;padding:40px;color:#888;display:none">No ads yet in this category. Be the first to post!</p>
+<p style="text-align:center;margin-top:20px"><a href="#" onclick="fixSite();return false;" style="color:#999;font-size:12px">If buttons don't work, tap here to Fix Site</a></p>
 </div>
-
-<!-- PAY MODAL - REAL WHATSAPP + SMS BUTTONS -->
 <div class="modal" id="payModal"><div class="modal-box">
-<h2>Pay UGX 1,500 to Publish</h2>
-<div class="pay-option">
-<b>MTN MoMo - To 0730059110</b><br>
-Amount: <b>UGX 1,500</b><br><br>
-1. Open MTN MoMo<br>2. Send <b>1500</b> to <b>0730059110</b><br>3. Copy Transaction ID from MTN SMS<br>4. Fill below and tap WhatsApp or SMS
-</div>
+<h2>Pay UGX 3,000 to Publish</h2>
+<div class="pay-option"><b>MTN MoMo - To 0730059110</b><br>Amount: <b>UGX 3,000</b><br><br>1. Dial <b>*165#</b> or Open MTN MoMo<br>2. Send <b>3000</b> to <b>0730059110</b><br>3. Copy Transaction ID from MTN SMS<br>4. Fill below and tap WhatsApp or SMS</div>
 <input id="payerPhone" placeholder="MoMo number that paid" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;margin:5px 0">
 <input id="transId" placeholder="Transaction ID from SMS" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;margin-bottom:10px">
-<button class="btn" style="background:#25D366" onclick="sendVia('wa')">✅ I PAID - SEND APPROVAL VIA WHATSAPP</button>
-<button class="btn" style="background:#1a73e8;margin-top:10px" onclick="sendVia('sms')">📩 I PAID - SEND APPROVAL VIA SMS</button>
-<button class="btn" style="background:#eee;color:#111;margin-top:10px" onclick="closePayment()">Cancel</button>
-<p style="font-size:12px;color:#555;margin-top:10px">No screenshot needed. Admin will check Transaction ID in his own MoMo.</p>
+<button type="button" class="btn" style="background:#25D366" onclick="sendVia('wa')">✅ I PAID - SEND APPROVAL VIA WHATSAPP</button>
+<button type="button" class="btn" style="background:#1a73e8;margin-top:10px" onclick="sendVia('sms')">📩 I PAID - SEND APPROVAL VIA SMS</button>
+<button type="button" class="btn" style="background:#eee;color:#111;margin-top:10px" onclick="closePayment()">Cancel</button>
 </div></div>
-
-<div class="modal" id="adminModal"><div class="modal-box"><h2>Admin Login - Owner Only</h2><br><input type="password" id="adminPin" placeholder="Admin PIN" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc"><br><br><button class="btn" onclick="checkAdmin()">Login as Admin</button><button class="btn" style="background:#eee;color:#111;margin-top:8px" onclick="closeAdmin()">Cancel</button></div></div>
+<div class="viewer" id="viewer">
+<div class="viewer-top"><span id="viewerTitle">Ad Photo</span><button type="button" onclick="closeViewer()">✕ Close</button></div>
+<div class="viewer-content" id="viewerContent"></div>
+</div>
 <a class="float-wa" href="https://wa.me/256730059110?text=Hi%20E%26S" target="_blank">💬</a>
-<footer>© 2026 E&S | Owner: +256730059110 | MoMo: 0730059110 | 1,500 UGX / Year<br><b>Powered By Sorna</b></footer>
-
+<footer>© 2026 E&S | Owner: +256730059110 | MoMo: 0730059110 | 3,000 UGX / Year<br><b>Powered By Sorna</b></footer>
 <script>
-const ADMIN_PIN = "7789";
-let isAdmin = localStorage.getItem('esAdmin') === 'yes';
-let ads = JSON.parse(localStorage.getItem('esAds')||'[]');
-function updateAdminUI(){
-document.getElementById('adminBanner').style.display = isAdmin ? 'block' : 'none';
-document.getElementById('adminBtn').innerText = isAdmin ? '✅ Admin: ON' : '🔐 Admin';
-document.getElementById('publishBtn').innerText = isAdmin ? 'Publish FREE as Admin ✅' : 'Continue to Pay UGX 1,500 →';
-document.getElementById('formTitle').innerText = isAdmin ? 'Post New Ad - ADMIN FREE' : 'Post New Ad - UGX 1,500';
+var isAdmin = false;
+var ads = [];
+var currentFilter = 'All';
+try {
+  if (localStorage.getItem('esAdmin') === 'yes') { isAdmin = true; }
+  var saved = localStorage.getItem('esAds');
+  if (saved) {
+    var parsed = JSON.parse(saved);
+    if (parsed && parsed.length !== undefined) { ads = parsed; }
+  }
+} catch(e) {
+  try { localStorage.removeItem('esAds'); } catch(err) {}
+  ads = [];
+  isAdmin = false;
 }
-function adminLogin(){ if(isAdmin){alert('Already logged in as Admin');return;} document.getElementById('adminModal').style.display='flex'; }
-function closeAdmin(){ document.getElementById('adminModal').style.display='none'; }
-function checkAdmin(){ if(document.getElementById('adminPin').value===ADMIN_PIN){ isAdmin=true; localStorage.setItem('esAdmin','yes'); closeAdmin(); updateAdminUI(); renderAds(); alert('Welcome Boss! You can now post FREE'); } else alert('Wrong PIN - Only owner can post FREE'); }
-function adminLogout(){ isAdmin=false; localStorage.removeItem('esAdmin'); updateAdminUI(); renderAds(); }
-function toggleForm(){ let f=document.getElementById('formBox'); f.style.display=f.style.display==='block'?'none':'block'; }
-function closePayment(){ document.getElementById('payModal').style.display='none'; }
+if (window.location.href.indexOf('fix=1') > -1) {
+  try { localStorage.clear(); } catch(e) {}
+  ads = []; isAdmin = false;
+}
+function fixSite(){
+  try { localStorage.clear(); } catch(e) {}
+  alert('Fixed! Page will reload now.');
+  window.location.href = window.location.pathname + '?fix=1';
+}
+function setFilter(cat, btn){
+  currentFilter = cat;
+  var all = document.querySelectorAll('.filter-btn');
+  for (var i=0;i<all.length;i++){ all[i].classList.remove('active'); }
+  if (btn) { btn.classList.add('active'); }
+  document.getElementById('filterText').innerText = 'Showing: ' + cat + (cat==='All' ? ' Ads' : ' Ads Only');
+  renderAds();
+}
+function toggleFull(idx){
+  var ad = ads[idx]; if(!ad) return;
+  var viewer = document.getElementById('viewer');
+  var content = document.getElementById('viewerContent');
+  document.getElementById('viewerTitle').innerText = ad.title || 'Ad Photo';
+  if (ad.type === 'video') {
+    content.innerHTML = '<video src="' + ad.media + '" controls autoplay playsinline style="width:100%;height:100%"></video>';
+  } else {
+    content.innerHTML = '<img src="' + ad.media + '">';
+  }
+  viewer.classList.add('open');
+  try {
+    if (viewer.requestFullscreen) { viewer.requestFullscreen(); }
+    else if (viewer.webkitRequestFullscreen) { viewer.webkitRequestFullscreen(); }
+  } catch(e) {}
+}
+function closeViewer(){
+  document.getElementById('viewer').classList.remove('open');
+  document.getElementById('viewerContent').innerHTML = '';
+  try { if (document.fullscreenElement) { document.exitFullscreen(); } } catch(e) {}
+}
+// FIXED ADMIN - USES PROMPT, NO HIDDEN POPUP
+function adminLogin(){
+  if (isAdmin) { alert('Already logged in as Admin'); return; }
+  var pin = prompt("Enter Admin PIN - Owner Only:");
+  if (pin === "7789") {
+    isAdmin = true;
+    try { localStorage.setItem('esAdmin','yes'); } catch(e) {}
+    updateAdminUI(); renderAds();
+    alert('Welcome Boss! You can now post FREE');
+  } else if (pin !== null && pin !== "") {
+    alert('Wrong PIN - Only owner can post FREE');
+  }
+}
+function adminLogout(){
+  isAdmin = false;
+  try { localStorage.removeItem('esAdmin'); } catch(e) {}
+  updateAdminUI(); renderAds();
+}
+function toggleForm(){
+  var f = document.getElementById('formBox');
+  if (f.style.display === 'block') { f.style.display = 'none'; }
+  else { f.style.display = 'block'; }
+}
+function closePayment(){ document.getElementById('payModal').classList.remove('open'); }
 function handlePublishClick(){
-if(!document.getElementById('title').value || !document.getElementById('price').value || !document.getElementById('phone').value || !document.getElementById('desc').value){alert('Fill Title, Price, Phone, Description');return;}
-if(isAdmin){ publishAd("ADMIN-FREE","ADMIN-FREE"); } else { document.getElementById('payModal').style.display='flex'; }
+  var t = document.getElementById('title').value;
+  var p = document.getElementById('price').value;
+  var ph = document.getElementById('phone').value;
+  var d = document.getElementById('desc').value;
+  if (!t || !p || !ph || !d) { alert('Fill Title, Price, Phone, Description'); return; }
+  if (isAdmin) { publishAd(); }
+  else { document.getElementById('payModal').classList.add('open'); }
 }
 function sendVia(type){
-let payer=document.getElementById('payerPhone').value.trim();
-let trans=document.getElementById('transId').value.trim();
-if(!payer){alert('Enter MoMo number that paid');return;}
-if(!trans){alert('Enter Transaction ID');return;}
-let title=document.getElementById('title').value;
-let category=document.getElementById('category').value;
-let price=document.getElementById('price').value;
-let phone=document.getElementById('phone').value;
-let location=document.getElementById('location').value||'Kampala';
-let desc=document.getElementById('desc').value;
-let link=document.getElementById('mediaLink').value;
-let msg = "NEW AD - ES ADVERTISERS\nTitle: "+title+"\nCategory: "+category+"\nPrice: "+price+" UGX\nPhone: "+phone+"\nLocation: "+location+"\nAd: "+desc+"\nPhoto/Video Link: "+link+"\nAmount: 1500 UGX\nMoMo Number Used: "+payer+"\nTransaction ID: "+trans+"\nPlease check and approve.";
-if(type==='wa'){ window.open("https://wa.me/256730059110?text="+encodeURIComponent(msg), "_blank"); }
-else { window.location.href="sms:+256730059110?body="+encodeURIComponent(msg); }
-closePayment();
-alert('Sent! Admin will check Transaction ID '+trans+' in his MoMo. If real, your Ad will go live.');
+  var payer = document.getElementById('payerPhone').value;
+  var trans = document.getElementById('transId').value;
+  if (!payer) { alert('Enter MoMo number that paid'); return; }
+  if (!trans) { alert('Enter Transaction ID'); return; }
+  var msg = "NEW AD - ES ADVERTISERS\nTitle: " + document.getElementById('title').value + "\nCategory: " + document.getElementById('category').value + "\nPrice: " + document.getElementById('price').value + " UGX\nPhone: " + document.getElementById('phone').value + "\nLocation: " + (document.getElementById('location').value || 'Kampala') + "\nAd: " + document.getElementById('desc').value + "\nPhoto/Video Link: " + document.getElementById('mediaLink').value + "\nAmount: 3000 UGX\nMoMo Number Used: " + payer + "\nTransaction ID: " + trans + "\nPlease check and approve.";
+  if (type === 'wa') { window.open("https://wa.me/256730059110?text=" + encodeURIComponent(msg), "_blank"); }
+  else { window.location.href = "sms:+256730059110?body=" + encodeURIComponent(msg); }
+  closePayment();
+  alert('Sent! Admin will check Transaction ID ' + trans + ' in his MoMo for 3000 UGX.');
 }
-function publishAd(payer,trans){
-let fileInput=document.getElementById('mediaFile');
-let link=document.getElementById('mediaLink').value.trim();
-let finish=(mediaUrl,type)=>{
-let newAd={title:document.getElementById('title').value,category:document.getElementById('category').value,price:Number(document.getElementById('price').value),phone:document.getElementById('phone').value,location:document.getElementById('location').value||'Kampala',media:mediaUrl||'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500',type:type,desc:document.getElementById('desc').value,isAdminAd:isAdmin};
-ads.unshift(newAd); localStorage.setItem('esAds',JSON.stringify(ads)); renderAds();
-document.getElementById('formBox').style.display='none'; alert('Admin Ad Published FREE ✅');
-};
-if(fileInput.files && fileInput.files[0]){ let f=fileInput.files[0]; let r=new FileReader(); r.onload=e=>finish(e.target.result, f.type.startsWith('video')?'video':'image'); r.readAsDataURL(f); }
-else { let isV=link.endsWith('.mp4')||link.includes('video'); finish(link,isV?'video':'image'); }
+function publishAd(){
+  var fileInput = document.getElementById('mediaFile');
+  var link = document.getElementById('mediaLink').value;
+  function finish(mediaUrl, type){
+    var newAd = {title: document.getElementById('title').value, category: document.getElementById('category').value, price: Number(document.getElementById('price').value), phone: document.getElementById('phone').value, location: document.getElementById('location').value || 'Kampala', media: mediaUrl || 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500', type: type, desc: document.getElementById('desc').value, isAdminAd: isAdmin};
+    ads.unshift(newAd);
+    try { localStorage.setItem('esAds', JSON.stringify(ads)); } catch(e) { alert('Photo too big - use photo link instead'); }
+    renderAds();
+    document.getElementById('formBox').style.display = 'none';
+    alert('Admin Ad Published FREE ✅');
+  }
+  if (fileInput.files && fileInput.files[0]) {
+    var f = fileInput.files[0];
+    var r = new FileReader();
+    r.onload = function(e){ finish(e.target.result, f.type.indexOf('video') === 0 ? 'video' : 'image'); };
+    r.readAsDataURL(f);
+  } else {
+    var isV = link.slice(-4) === '.mp4';
+    finish(link, isV ? 'video' : 'image');
+  }
 }
-function toggleFull(id){
-let el=document.getElementById(id);
-if(document.fullscreenElement){ document.exitFullscreen(); }
-else { if(el.requestFullscreen){ el.requestFullscreen(); } else if(el.webkitRequestFullscreen){ el.webkitRequestFullscreen(); } }
+function downloadAd(idx){
+  var ad = ads[idx]; if (!ad) return;
+  var a = document.createElement('a');
+  a.href = ad.media;
+  a.download = 'ad-' + idx + (ad.type === 'video' ? '.mp4' : '.jpg');
+  document.body.appendChild(a); a.click(); a.remove();
+  alert('Downloading... Check Downloads');
 }
-function downloadAd(media,title){
-let a=document.createElement('a');
-a.href=media;
-a.download=(title||'ad').replace(/\s/g,'_');
-a.target='_blank';
-document.body.appendChild(a); a.click(); a.remove();
+function updateAdminUI(){
+  document.getElementById('adminBanner').style.display = isAdmin ? 'block' : 'none';
+  document.getElementById('adminBtn').innerText = isAdmin ? '✅ Admin: ON' : '🔐 Admin';
 }
 function renderAds(){
-let list=document.getElementById('adsList'); list.innerHTML='';
-document.getElementById('count').innerText=ads.length;
-document.getElementById('emptyMsg').style.display=ads.length===0?'block':'none';
-ads.forEach((ad,idx)=>{
-let cleanPhone=(ad.phone||'').replace(/\s/g,'').replace(/^0/,'256');
-let mediaId='media-'+idx;
-let mediaHtml=ad.type==='video'?`<video id="${mediaId}" src="${ad.media}" controls playsinline></video>`:`<img id="${mediaId}" src="${ad.media}">`;
-list.innerHTML+=`<div class="card"><div class="media-wrap">${mediaHtml}<div class="media-controls"><button onclick="toggleFull('${mediaId}')">⛶ Fullscreen</button><button onclick="downloadAd('${ad.media}','${ad.title}')">⬇ Download</button></div></div><div class="body"><span class="cat">${ad.category}</span>${ad.isAdminAd?'<span class="badge-admin">ADMIN</span>':''}<h3>${ad.title}</h3><div class="price">UGX ${Number(ad.price).toLocaleString()}</div><p>📍 ${ad.location}</p><p>${ad.desc}</p><a class="whatsapp" href="https://wa.me/${cleanPhone}?text=Hi, I saw your ad: ${encodeURIComponent(ad.title)}" target="_blank">Chat Seller</a><button class="download-btn" onclick="downloadAd('${ad.media}','${ad.title}')">⬇ Download This Ad</button>${isAdmin?`<button class="delete" onclick="deleteAd(${idx})">Delete (Admin)</button>`:''}</div></div>`;
-});
+  var list = document.getElementById('adsList');
+  list.innerHTML = '';
+  var filtered = [];
+  for (var k=0;k<ads.length;k++){
+    if (currentFilter === 'All' || ads[k].category === currentFilter) { filtered.push({ad: ads[k], realIdx: k}); }
+  }
+  document.getElementById('count').innerText = filtered.length;
+  document.getElementById('emptyMsg').style.display = filtered.length === 0 ? 'block' : 'none';
+  for (var i = 0; i < filtered.length; i++) {
+    var ad = filtered[i].ad;
+    var idx = filtered[i].realIdx;
+    var cleanPhone = (ad.phone || '').replace(/\s/g,'').replace(/^0/,'256');
+    var displayPhone = ad.phone || '';
+    var mediaId = 'media-' + idx;
+    var mediaHtml = ad.type === 'video' ? '<video id="' + mediaId + '" src="' + ad.media + '" controls playsinline></video>' : '<img id="' + mediaId + '" src="' + ad.media + '">';
+    var html = '<div class="card"><div class="media-wrap">' + mediaHtml + '<div class="media-controls"><button type="button" onclick="toggleFull(' + idx + ')">⛶ Fullscreen</button><button type="button" onclick="downloadAd(' + idx + ')">⬇ Download</button></div></div><div class="body"><span class="cat">' + ad.category + '</span><h3>' + ad.title + '</h3><div class="price">UGX ' + Number(ad.price).toLocaleString() + '</div><p>📍 ' + ad.location + '</p><p>' + ad.desc + '</p><div class="phone-box">📞 Seller Phone:<br><a href="tel:' + displayPhone + '">' + displayPhone + '</a><br><span style="font-size:12px;font-weight:normal;color:#555">Tap number to call</span></div><a class="whatsapp" href="https://wa.me/' + cleanPhone + '?text=Hi, I saw your ad: ' + encodeURIComponent(ad.title) + '" target="_blank">💬 Chat Seller on WhatsApp</a><button class="download-btn" type="button" onclick="downloadAd(' + idx + ')">⬇ Download This Ad</button>';
+    if (isAdmin) { html += '<button class="delete" onclick="deleteAd(' + idx + ')">Delete (Admin)</button>'; }
+    html += '</div></div>';
+    list.innerHTML += html;
+  }
 }
-function deleteAd(idx){ if(!isAdmin){alert('Only Admin can delete');return;} if(confirm('Delete this ad?')){ ads.splice(idx,1); localStorage.setItem('esAds',JSON.stringify(ads)); renderAds(); } }
-updateAdminUI(); renderAds();
+function deleteAd(idx){
+  if (!isAdmin) { alert('Only Admin can delete'); return; }
+  if (confirm('Delete this ad?')) { ads.splice(idx,1); try{ localStorage.setItem('esAds', JSON.stringify(ads)); }catch(e){} renderAds(); }
+}
+updateAdminUI();
+renderAds();
 </script>
 </body>
 </html>
